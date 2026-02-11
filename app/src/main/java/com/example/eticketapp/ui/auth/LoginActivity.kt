@@ -25,23 +25,29 @@ class LoginActivity : AppCompatActivity() {
         val db = AppDatabase.getInstance(this)
 
         btnLogin.setOnClickListener {
+
+            if (edtUsername.text.isEmpty() || edtPassword.text.isEmpty()) {
+                Toast.makeText(this, "Isi username & password", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
             lifecycleScope.launch {
+
                 val user = db.userDao().login(
                     edtUsername.text.toString(),
                     edtPassword.text.toString()
                 )
 
                 if (user != null) {
+
                     if (user.role == "admin") {
-                        startActivity(
-                            Intent(this@LoginActivity, AdminDashboardActivity::class.java)
-                        )
+                        startActivity(Intent(this@LoginActivity, AdminDashboardActivity::class.java))
                     } else {
-                        startActivity(
-                            Intent(this@LoginActivity, MainUserActivity::class.java)
-                        )
+                        startActivity(Intent(this@LoginActivity, MainUserActivity::class.java))
                     }
+
                     finish()
+
                 } else {
                     Toast.makeText(
                         this@LoginActivity,
